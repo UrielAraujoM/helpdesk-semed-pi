@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helpdesk TI - SEMED Maceió</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Sistema de Chamados de TI</h1>
+      <p>Secretaria Municipal de Educação de Maceió (SEMED) — Suporte e Infraestrutura</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Painel de Resumo -->
+    <section class="resumo-grid">
+      <div class="card-resumo">
+        <span class="numero" id="total-chamados">0</span>
+        <span class="rotulo">Total de Chamados</span>
+      </div>
+      <div class="card-resumo aberto">
+        <span class="numero" id="total-abertos">0</span>
+        <span class="rotulo">Abertos</span>
+      </div>
+      <div class="card-resumo andamento">
+        <span class="numero" id="total-andamento">0</span>
+        <span class="rotulo">Em Atendimento</span>
+      </div>
+      <div class="card-resumo concluido">
+        <span class="numero" id="total-concluidos">0</span>
+        <span class="rotulo">Concluídos</span>
+      </div>
+    </section>
+
+    <div class="layout-principal">
+      <!-- Formulário de Novo Chamado -->
+      <section class="bloco formulario-bloco">
+        <h2>Abrir Novo Chamado</h2>
+        <form id="form-chamado">
+          <div class="campo">
+            <label for="unidade">Unidade Escolar / Setor *</label>
+            <input type="text" id="unidade" placeholder="Ex: E.M. Nosso Lar I / Setor de Redes" required>
+          </div>
+
+          <div class="campo">
+            <label for="solicitante">Nome do Solicitante *</label>
+            <input type="text" id="solicitante" placeholder="Ex: Maria Silva (Direção)" required>
+          </div>
+
+          <div class="campo-duplo">
+            <div class="campo">
+              <label for="categoria">Categoria *</label>
+              <select id="categoria" required>
+                <option value="">Selecione...</option>
+                <option value="Rede / Internet">Rede / Internet</option>
+                <option value="Computadores">Computadores</option>
+                <option value="Impressoras">Impressoras</option>
+                <option value="Sistemas / E-mail">Sistemas / E-mail</option>
+                <option value="CFTV / Telefonia">CFTV / Telefonia</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="prioridade">Prioridade *</label>
+              <select id="prioridade" required>
+                <option value="Baixa">Baixa</option>
+                <option value="Média" selected>Média</option>
+                <option value="Alta">Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição do Problema *</label>
+            <textarea id="descricao" rows="3" placeholder="Descreva o defeito ou solicitação..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primario">Registrar Chamado</button>
+        </form>
+      </section>
+
+      <!-- Lista de Chamados -->
+      <section class="bloco lista-bloco">
+        <div class="lista-cabecalho">
+          <h2>Fila de Atendimento</h2>
+          <div class="acoes-lista">
+            <button type="button" id="btn-exportar" class="btn-secundario">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="filtros">
+          <input type="text" id="busca-texto" placeholder="Buscar por escola, protocolo ou problema...">
+          <select id="filtro-status">
+            <option value="Todos">Todos os Status</option>
+            <option value="Aberto">Aberto</option>
+            <option value="Em Atendimento">Em Atendimento</option>
+            <option value="Concluído">Concluído</option>
+          </select>
+        </div>
+
+        <div id="lista-chamados" class="lista-cards"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto Integrador — ADS EAD (UMJ) | Equipe: Uriel de Araújo, Fábio Francioly e Jordan Gomes</p>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="cadastro.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>
